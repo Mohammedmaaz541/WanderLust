@@ -1,0 +1,62 @@
+<% layout("layouts/boilerplate") %>
+<br><br/>
+
+
+<body class="bg-light p-4 ">
+    <div class="container mt-5 offset-md-3">
+        <h3>Create a New Listing</h3>
+
+        <!-- // Form to create a new listing
+
+       // Submits a POST request to /listings
+       // novalidate attribute is used to disable native HTML5 validation
+       // so that custom validation can be implemented if needed
+       // The form includes fields for title, description, image URL, price, country, and location
+       // Each field is marked as required to ensure all necessary information is provided
+       // The form uses Bootstrap classes for styling and layout
+       // On submission, the form data is sent to the server to create a new listing in the database -->
+
+        <form method="post" action="/listings" class="col-md-6" novalidate>
+
+            <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" placeholder="Enter title" name="listing[title]" class="form-control" required/>
+                <!-- // valid-feedback is used for 
+                 //  -->
+                <div class="valid-feedback">it is good</div>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea placeholder="Enter the description" name="listing[description]" class="form-control" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Image Link</label>
+                <input type="url" placeholder="Enter the image URL" name="listing[image]" class="form-control" required/>
+            </div>
+
+            <div class="row">
+
+            <div class="mb-3 col-md-4">
+                <label for="price" class="form-label">Price</label>
+                <input type="number" placeholder="Enter the price" name="listing[price]" class="form-control" required/>
+            </div>
+
+            <div class="mb-3 col-md-8">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" placeholder="Enter the country" name="listing[country]" class="form-control" required/>
+            </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" placeholder="Enter location" name="listing[location]" class="form-control" required/>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Add</button>
+            <br><br/>
+        </form>
+    </div>
+</body>

@@ -1,0 +1,46 @@
+<% layout("layouts/boilerplate") %>
+
+<body>
+        <div class=" container mt-5 offset-md-3">
+
+    <h3>Edit your Listing</h3>
+ <form method="post" method="/listings/<%= listing._id %>?_method=put" class="col-md-6">
+     <div class="mb-3">
+                <label for="title" class="form-label">Title</label>
+                <input type="text" placeholder="Enter title" name="listing[title]" class="form-control" value="<%= listing.title %>" required/>
+            </div>
+
+            <div class="mb-3">
+                <label for="description" class="form-label">Description</label>
+                <textarea placeholder="Enter the description" name="listing[description]" class="form-control" value="<%= listing.description %>" required></textarea>
+            </div>
+
+            <div class="mb-3">
+                <label for="image" class="form-label">Image Link</label>
+                <input type="url" placeholder="Enter the image URL" name="listing[image]" class="form-control"  value="<%= listing.URL %>" required/>
+            </div>
+
+            <div class="row">
+
+            <div class="mb-3 col-md-4">
+                <label for="price" class="form-label">Price</label>
+                <input type="number" placeholder="Enter the price" name="listing[price]" class="form-control" value="<%= listing.price %>" required/>
+            </div>
+
+            <div class="mb-3 col-md-8">
+                <label for="country" class="form-label">Country</label>
+                <input type="text" placeholder="Enter the country" name="listing[country]" class="form-control" value="<%= listing.country %>" required/>
+            </div>
+
+            </div>
+
+            <div class="mb-3">
+                <label for="location" class="form-label">Location</label>
+                <input type="text" placeholder="Enter location" name="listing[location]" class="form-control" value="<%= listing.location %>" required/>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Edit</button>
+            <br><br/>
+        </form>
+     </div>   
+</body>
